@@ -187,6 +187,34 @@ def test_walkthrough_builds_and_renders():
     assert len(code_legend_handles()) == 3
 
 
+def test_full_walkthrough_frames_match_journal():
+    """Повне трасування INTRO: рівно 22 кадри, порядок збігається з журналом.
+
+    Це інваріант, на якому стоїть приклад ``examples/06_full_walkthrough.py``
+    (старт + 15 порівнянь + 5 кінців проходу + результат) і авто-блок у README.
+    """
+    _, events = bubble_sort_steps(_ARR)
+    steps = build_steps(_ARR)
+    frames = [s for s in steps if s["kind"] != "test"]
+    assert len(frames) == 22
+
+    expected = ["init"]
+    for e in events[1:]:
+        if e["kind"] == "compare":
+            expected.append("swap" if e["swapped"] else "keep")
+        elif e["kind"] in ("pass_end", "early_stop"):
+            expected.append("pass")
+    expected.append("final")
+    assert [f["kind"] for f in frames] == expected
+
+    # кожен кадр несе свою сиру подію журналу (картинка й текст з одного списку)
+    for f in frames:
+        assert "event" in f and isinstance(f["event"], dict)
+    # лічильники кадрів не спадають — збігаються з монотонним журналом
+    counts = [f["event"]["comparisons"] for f in frames]
+    assert counts == sorted(counts)
+
+
 def test_english_labels_complete():
     """Аудит i18n: ПОВНИЙ рендер у режимі en не лишає неперекладених підписів пакета.
 

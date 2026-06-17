@@ -21,13 +21,14 @@ python examples/02_optimized.py          # early exit: best/worst cases + comple
 python examples/03_stability.py          # stability on an array with duplicates
 python examples/04_animations.py         # GIF+MP4 animations: sorting in motion
 python examples/05_code_walkthrough.py   # code ↔ array panels
+python examples/06_full_walkthrough.py   # full INTRO trace (22 frames) + auto README block
 
 # 3. The same in English (→ docs/images/en/) — add the `en` argument:
 python examples/01_intro.py en
 python examples/04_animations.py en
 ```
 
-Together the six scripts generate **16 static figures** (`.png`), **4 GIF animations** (`.gif`) and **4 MP4 videos** (`.mp4`) in [`docs/images/`](docs/images) and print console output; with the `en` argument the same media in English go to [`docs/images/en/`](docs/images/en). They run in a few seconds (the animations — up to half a minute). **MP4** is encoded only if `ffmpeg` is available (system-wide or from `imageio-ffmpeg`); without it only the GIFs are built — the build never fails.
+Together the seven scripts generate **38 static figures** (`.png`), **4 GIF animations** (`.gif`) and **4 MP4 videos** (`.mp4`) in [`docs/images/`](docs/images) and print console output; with the `en` argument the same media in English go to [`docs/images/en/`](docs/images/en). The `06_full_walkthrough.py` example additionally refreshes the full-trace block in the README between the `<!-- WALKTHROUGH:START/END -->` markers (idempotently). They run in a few seconds (the animations — up to half a minute). **MP4** is encoded only if `ffmpeg` is available (system-wide or from `imageio-ffmpeg`); without it only the GIFs are built — the build never fails.
 
 Check the algorithm's correctness (results cross-checked against the built-in `sorted()`):
 

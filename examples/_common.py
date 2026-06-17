@@ -78,8 +78,14 @@ class ArrayExample:
 
 
 def save_figure(fig, name: str) -> None:
-    """Зберігає фігуру у :data:`IMG_DIR` під іменем ``name``."""
-    fig.savefig(os.path.join(IMG_DIR, name), bbox_inches="tight", dpi=FIGURE_DPI)
+    """Зберігає фігуру у :data:`IMG_DIR` під іменем ``name``.
+
+    ``name`` може містити підтеку (напр. ``"walkthrough/step_00.png"``) — потрібні
+    проміжні теки створюються автоматично.
+    """
+    path = os.path.join(IMG_DIR, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fig.savefig(path, bbox_inches="tight", dpi=FIGURE_DPI)
 
 
 def save_anim(figures, basename: str, durations, **kwargs):

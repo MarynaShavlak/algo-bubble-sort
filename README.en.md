@@ -32,6 +32,7 @@ The repository is educational material: a clean implementation of the algorithm 
   - [Best and worst cases](#best-worst)
 - [Stability: an array with duplicates](#stability)
 - [Executing the code step by step: code ↔ array panels](#code-walkthrough)
+- [Full step-by-step trace of `[5, 1, 4, 2, 8, 3]`](#full-walkthrough)
 - **Wrap-up**
   - [Complexity and properties](#complexity)
   - [Limitations: why bubble sort is impractical for large `n`](#limitations)
@@ -335,6 +336,150 @@ We build this for the array from the notes `[5, 3, 8, 4, 2]` (its line-by-line t
 ![Animation: code ↔ array](docs/images/en/code_walk_conspect.gif)
 
 🎬 *MP4 version:* [`code_walk_conspect.mp4`](docs/images/en/code_walk_conspect.mp4)
+
+---
+
+<a id="full-walkthrough"></a>
+
+## Full step-by-step trace of `[5, 1, 4, 2, 8, 3]`
+
+Below is the same step-by-step execution, but **in full**: every comparison and the end of every pass as a separate code ↔ array frame, in the right order, with a detailed explanation under each. The bar colours are the same as in the [legend above](#how-to-read). The block is generated automatically from the event journal (example [`examples/06_full_walkthrough.py`](examples/06_full_walkthrough.py)).
+
+<!-- WALKTHROUGH:START -->
+
+#### Step 00
+
+![Start: the array as given](docs/images/en/walkthrough/step_00.png)
+
+The initial array `[5, 1, 4, 2, 8, 3]`. A bar's height is the element's value, the number below it is the index. All bars are slate — the array is not ordered yet. In the code, `n = len(lst)` and the entry into the pass loop are highlighted.
+
+#### Step 01
+
+![Pass 0, j=0: comparing a[0] and a[1]](docs/images/en/walkthrough/step_01.png)
+
+Pass `i = 0`, `j = 0`. We compare `a[0] = 5` and `a[1] = 1`. Since `5 > 1`, the pair is in the wrong order — we swap them (red bars, the ↔ arrow). In the code, the swap line `lst[j], lst[j+1] = lst[j+1], lst[j]` is highlighted. After the step: comparisons — 1, swaps — 1.
+
+#### Step 02
+
+![Pass 0, j=1: comparing a[1] and a[2]](docs/images/en/walkthrough/step_02.png)
+
+Pass `i = 0`, `j = 1`. We compare `a[1] = 5` and `a[2] = 4`. Since `5 > 4`, the pair is in the wrong order — we swap them (red bars, the ↔ arrow). In the code, the swap line `lst[j], lst[j+1] = lst[j+1], lst[j]` is highlighted. After the step: comparisons — 2, swaps — 2.
+
+#### Step 03
+
+![Pass 0, j=2: comparing a[2] and a[3]](docs/images/en/walkthrough/step_03.png)
+
+Pass `i = 0`, `j = 2`. We compare `a[2] = 5` and `a[3] = 2`. Since `5 > 2`, the pair is in the wrong order — we swap them (red bars, the ↔ arrow). In the code, the swap line `lst[j], lst[j+1] = lst[j+1], lst[j]` is highlighted. After the step: comparisons — 3, swaps — 3.
+
+#### Step 04
+
+![Pass 0, j=3: comparing a[3] and a[4]](docs/images/en/walkthrough/step_04.png)
+
+Pass `i = 0`, `j = 3`. We compare `a[3] = 5` and `a[4] = 8`. Since `5 ≤ 8`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 4, swaps — 3.
+
+#### Step 05
+
+![Pass 0, j=4: comparing a[4] and a[5]](docs/images/en/walkthrough/step_05.png)
+
+Pass `i = 0`, `j = 4`. We compare `a[4] = 8` and `a[5] = 3`. Since `8 > 3`, the pair is in the wrong order — we swap them (red bars, the ↔ arrow). In the code, the swap line `lst[j], lst[j+1] = lst[j+1], lst[j]` is highlighted. After the step: comparisons — 5, swaps — 4.
+
+#### Step 06
+
+![Pass 0 done](docs/images/en/walkthrough/step_06.png)
+
+End of pass `i = 0`. The largest of the remaining elements bubbled up to index 5: the value 8 reached its final spot, and the green tail grew by one. So the inner loop of the next pass will be one shorter (the bound `n-i-1`). The outer-loop line `for i …` is highlighted.
+
+#### Step 07
+
+![Pass 1, j=0: comparing a[0] and a[1]](docs/images/en/walkthrough/step_07.png)
+
+Pass `i = 1`, `j = 0`. We compare `a[0] = 1` and `a[1] = 4`. Since `1 ≤ 4`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 6, swaps — 4.
+
+#### Step 08
+
+![Pass 1, j=1: comparing a[1] and a[2]](docs/images/en/walkthrough/step_08.png)
+
+Pass `i = 1`, `j = 1`. We compare `a[1] = 4` and `a[2] = 2`. Since `4 > 2`, the pair is in the wrong order — we swap them (red bars, the ↔ arrow). In the code, the swap line `lst[j], lst[j+1] = lst[j+1], lst[j]` is highlighted. After the step: comparisons — 7, swaps — 5.
+
+#### Step 09
+
+![Pass 1, j=2: comparing a[2] and a[3]](docs/images/en/walkthrough/step_09.png)
+
+Pass `i = 1`, `j = 2`. We compare `a[2] = 4` and `a[3] = 5`. Since `4 ≤ 5`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 8, swaps — 5.
+
+#### Step 10
+
+![Pass 1, j=3: comparing a[3] and a[4]](docs/images/en/walkthrough/step_10.png)
+
+Pass `i = 1`, `j = 3`. We compare `a[3] = 5` and `a[4] = 3`. Since `5 > 3`, the pair is in the wrong order — we swap them (red bars, the ↔ arrow). In the code, the swap line `lst[j], lst[j+1] = lst[j+1], lst[j]` is highlighted. After the step: comparisons — 9, swaps — 6.
+
+#### Step 11
+
+![Pass 1 done](docs/images/en/walkthrough/step_11.png)
+
+End of pass `i = 1`. The largest of the remaining elements bubbled up to index 4: the value 5 reached its final spot, and the green tail grew by one. So the inner loop of the next pass will be one shorter (the bound `n-i-1`). The outer-loop line `for i …` is highlighted.
+
+#### Step 12
+
+![Pass 2, j=0: comparing a[0] and a[1]](docs/images/en/walkthrough/step_12.png)
+
+Pass `i = 2`, `j = 0`. We compare `a[0] = 1` and `a[1] = 2`. Since `1 ≤ 2`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 10, swaps — 6.
+
+#### Step 13
+
+![Pass 2, j=1: comparing a[1] and a[2]](docs/images/en/walkthrough/step_13.png)
+
+Pass `i = 2`, `j = 1`. We compare `a[1] = 2` and `a[2] = 4`. Since `2 ≤ 4`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 11, swaps — 6.
+
+#### Step 14
+
+![Pass 2, j=2: comparing a[2] and a[3]](docs/images/en/walkthrough/step_14.png)
+
+Pass `i = 2`, `j = 2`. We compare `a[2] = 4` and `a[3] = 3`. Since `4 > 3`, the pair is in the wrong order — we swap them (red bars, the ↔ arrow). In the code, the swap line `lst[j], lst[j+1] = lst[j+1], lst[j]` is highlighted. After the step: comparisons — 12, swaps — 7.
+
+#### Step 15
+
+![Pass 2 done](docs/images/en/walkthrough/step_15.png)
+
+End of pass `i = 2`. The largest of the remaining elements bubbled up to index 3: the value 4 reached its final spot, and the green tail grew by one. So the inner loop of the next pass will be one shorter (the bound `n-i-1`). The outer-loop line `for i …` is highlighted.
+
+#### Step 16
+
+![Pass 3, j=0: comparing a[0] and a[1]](docs/images/en/walkthrough/step_16.png)
+
+Pass `i = 3`, `j = 0`. We compare `a[0] = 1` and `a[1] = 2`. Since `1 ≤ 2`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 13, swaps — 7.
+
+#### Step 17
+
+![Pass 3, j=1: comparing a[1] and a[2]](docs/images/en/walkthrough/step_17.png)
+
+Pass `i = 3`, `j = 1`. We compare `a[1] = 2` and `a[2] = 3`. Since `2 ≤ 3`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 14, swaps — 7.
+
+#### Step 18
+
+![Pass 3 done](docs/images/en/walkthrough/step_18.png)
+
+End of pass `i = 3`. The largest of the remaining elements bubbled up to index 2: the value 3 reached its final spot, and the green tail grew by one. So the inner loop of the next pass will be one shorter (the bound `n-i-1`). The outer-loop line `for i …` is highlighted.
+
+#### Step 19
+
+![Pass 4, j=0: comparing a[0] and a[1]](docs/images/en/walkthrough/step_19.png)
+
+Pass `i = 4`, `j = 0`. We compare `a[0] = 1` and `a[1] = 2`. Since `1 ≤ 2`, the pair is already in order — we leave it as is (amber bars). The check `if lst[j] > lst[j+1]` is highlighted (the condition is false). Comparisons — 15, swaps — 7.
+
+#### Step 20
+
+![Pass 4 done](docs/images/en/walkthrough/step_20.png)
+
+End of pass `i = 4`. The largest of the remaining elements bubbled up to index 1: the value 2 reached its final spot, and the green tail grew by one. So the inner loop of the next pass will be one shorter (the bound `n-i-1`). The outer-loop line `for i …` is highlighted.
+
+#### Step 21
+
+![Done](docs/images/en/walkthrough/step_21.png)
+
+Result: the array is sorted — `[1, 2, 3, 4, 5, 8]`. In total 15 comparisons and 7 swaps over 5 pass(es). `return lst` is highlighted.
+
+<!-- WALKTHROUGH:END -->
 
 ---
 

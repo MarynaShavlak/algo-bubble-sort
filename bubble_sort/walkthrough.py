@@ -101,7 +101,10 @@ def build_steps(
     пара бурштинова) і ``swap``/``keep`` (гілка спрацювала). Між проходами —
     ``pass`` (елемент став на місце), на початку — ``init``, наприкінці —
     ``final``. Кожен знімок містить готові аргументи для
-    :func:`visualization.draw_array_state` (``array_args``).
+    :func:`visualization.draw_array_state` (``array_args``), а також **сиру
+    подію** журналу :func:`bubble_sort.core.bubble_sort_steps` під ключем
+    ``event`` — щоб картинка й текстове пояснення йшли з одного списку (поля
+    ``i``, ``j``, ``left``, ``right``, ``comparisons``, ``swaps``, ``locked``).
     """
     _, events = bubble_sort_steps(array, optimized=optimized, key=key)
     steps: List[Dict] = []
@@ -109,6 +112,7 @@ def build_steps(
     init = events[0]
     steps.append({
         "kind": "init",
+        "event": init,
         "hl": dict(_HL_INIT),
         "title": t("Старт: масив як на вході"),
         "caption": "",
@@ -124,6 +128,7 @@ def build_steps(
             # 1) перевірка: стан ДО можливого обміну, пара у фокусі
             steps.append({
                 "kind": "test",
+                "event": event,
                 "hl": dict(_HL_TEST),
                 "title": t("Прохід {i}, j={j}: порівнюємо a[{j}] і a[{j1}]").format(
                     i=event["i"], j=j, j1=j + 1),
@@ -136,6 +141,7 @@ def build_steps(
             if event["swapped"]:
                 steps.append({
                     "kind": "swap",
+                    "event": event,
                     "hl": dict(_HL_SWAP),
                     "title": t("Прохід {i}, j={j}: порівнюємо a[{j}] і a[{j1}]").format(
                         i=event["i"], j=j, j1=j + 1),
@@ -146,6 +152,7 @@ def build_steps(
             else:
                 steps.append({
                     "kind": "keep",
+                    "event": event,
                     "hl": dict(_HL_KEEP),
                     "title": t("Прохід {i}, j={j}: порівнюємо a[{j}] і a[{j1}]").format(
                         i=event["i"], j=j, j1=j + 1),
@@ -158,6 +165,7 @@ def build_steps(
             val = format_value(event["array"][locked])
             steps.append({
                 "kind": "pass",
+                "event": event,
                 "hl": dict(_HL_PASS),
                 "title": t("Прохід {i} завершено").format(i=event["i"]),
                 "caption": t("{v} стало на фінальне місце (індекс {p})").format(
@@ -168,6 +176,7 @@ def build_steps(
         elif kind == "early_stop":
             steps.append({
                 "kind": "pass",
+                "event": event,
                 "hl": dict(_HL_DONE),
                 "title": t("Прохід {i} завершено").format(i=event["i"]),
                 "caption": t("рання зупинка: за прохід не було обмінів"),
@@ -178,6 +187,7 @@ def build_steps(
     last = events[-1]
     steps.append({
         "kind": "final",
+        "event": last,
         "hl": dict(_HL_DONE),
         "title": t("Готово"),
         "caption": t("масив відсортовано за {c} порівнянь і {s} обмінів").format(
